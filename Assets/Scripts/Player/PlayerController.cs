@@ -1,29 +1,17 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+[RequireComponent(typeof(PlayerInput))]
+[RequireComponent(typeof(PlayerMotor))]
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] private float moveSpeed = 5f;
-    private Rigidbody rb;
-    private Vector3 movement;
+    public PlayerInput playerInput { get; private set; }
+    public PlayerMotor playerMovement { get; private set; }
+    public Rigidbody ribody { get; private set; }
+
     private void Awake()
     {
-        rb = GetComponent<Rigidbody>();
-    }
-
-    
-
-    // Update is called once per frame
-    void Update()
-    {
-        float moveX = Input.GetAxis("Horizontal");
-        float moveZ = Input.GetAxis("Vertical");
-        movement = new Vector3(moveX, 0f, moveZ).normalized;
-
-    }
-    private void FixedUpdate()
-    {
-        rb.MovePosition(rb.position + movement * moveSpeed * Time.fixedDeltaTime);
+        playerInput = GetComponent<PlayerInput>();
+        playerMovement = GetComponent<PlayerMotor>();
+        ribody = GetComponent<Rigidbody>();
     }
 }
